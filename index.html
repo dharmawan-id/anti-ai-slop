@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anti-AI-Slop checker</title>
+<meta name="description" content="Check text for AI-slop and get a rewrite plan. Bilingual English and Indonesian. An editorial style scorer, not an authorship detector." />
+<style>
+  :root {
+    --paper: #f5f1e8;
+    --ink: #14151a;
+    --faint: #5b5f6b;
+    --line: #14151a;
+    --hi: #b03a2e;
+    --med: #b87514;
+    --low: #6b7280;
+    --card: #fffdf7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.55 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    padding: 2rem 1rem;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; letter-spacing: -0.01em; }
+  .sub { color: var(--faint); margin: 0 0 1.5rem; }
+  textarea {
+    width: 100%; min-height: 200px; padding: .9rem; resize: vertical;
+    background: var(--card); color: var(--ink); border: 2px solid var(--line);
+    font: inherit; line-height: 1.5;
+  }
+  .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: .75rem 0 0; }
+  button {
+    font: inherit; font-weight: 700; padding: .55rem 1.1rem; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: 2px solid var(--line);
+  }
+  button:hover { background: var(--hi); border-color: var(--hi); }
+  select { font: inherit; padding: .45rem .5rem; border: 2px solid var(--line); background: var(--card); }
+  .score { font-weight: 700; }
+  .out { margin-top: 1.25rem; }
+  .summary { border: 2px solid var(--line); background: var(--card); padding: .8rem 1rem; }
+  ul.findings { list-style: none; padding: 0; margin: 1rem 0 0; }
+  ul.findings li { border-left: 4px solid var(--low); padding: .35rem .7rem; margin: 0 0 .5rem; background: var(--card); }
+  ul.findings li.high { border-left-color: var(--hi); }
+  ul.findings li.med { border-left-color: var(--med); }
+  .tag { font-size: .8rem; color: var(--faint); }
+  .match { font-weight: 700; }
+  .fix { color: var(--faint); }
+  .note { color: var(--faint); font-size: .85rem; margin-top: 2rem; border-top: 2px solid var(--line); padding-top: 1rem; }
+  a { color: var(--hi); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Anti-AI-Slop checker</h1>
+  <p class="sub">Paste text. Get the mechanical tells and an editorial style score. English and Indonesian.</p>
+
+  <textarea id="text" placeholder="Paste a draft here, in English or Indonesian..."></textarea>
+  <div class="row">
+    <button id="check">Check</button>
+    <label>Language
+      <select id="lang">
+        <option value="both">Both</option>
+        <option value="en">English</option>
+        <option value="id">Indonesian</option>
+      </select>
+    </label>
+    <span class="tag">Runs entirely in your browser. Nothing is sent anywhere.</span>
+  </div>
+
+  <div class="out" id="out" hidden>
+    <div class="summary">
+      <span class="score" id="score"></span> &nbsp; <span id="counts"></span>
+    </div>
+    <ul class="findings" id="findings"></ul>
+  </div>
+
+  <p class="note">
+    This is an editorial style scorer. It flags stylistic patterns regardless of who wrote the text. It is not an authorship detector and not a provenance checker, and a score is never proof that a person used AI. The engine catches mechanical tells; the judgment ones (cadence, naturalness) are for a human or an agent reading the result. Full standard and the install options:
+    <a href="https://github.com/dharmawan-id/anti-ai-slop">github.com/dharmawan-id/anti-ai-slop</a>.
+  </p>
+</main>
+
+<script type="module">
+  import { lint } from "./mcp/antislop.mjs";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function run() {
+    const text = $("text").value;
+    const r = lint(text, { lang: $("lang").value });
+    $("score").textContent = "Score " + r.score + "/100";
+    $("counts").textContent = r.words + " words, " + r.findings.length + " findings (high " + r.counts.high + ", med " + r.counts.med + ", low " + r.counts.low + ")";
+    const list = $("findings");
+    list.innerHTML = r.findings.length
+      ? r.findings.map((f) =>
+          '<li class="' + f.severity + '"><span class="tag">L' + f.line + " [" + f.severity + "/" + f.category + "]</span> " +
+          esc(f.message) + ': <span class="match">"' + esc(f.match) + '"</span><br><span class="fix">' + esc(f.fix) + "</span></li>").join("")
+      : '<li><span class="tag">No mechanical tells caught.</span> Still read for cadence uniformity, synonym cycling, and whether it simply reads like a model wrote it.</li>';
+    $("out").hidden = false;
+  }
+  $("check").addEventListener("click", run);
+  $("text").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run(); });
+</script>
+</body>
+</html>

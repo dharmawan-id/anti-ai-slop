@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dharmawan-id/antislop-mcp",
+  "title": "Anti-AI-slop",
+  "description": "Check text for AI-slop and rewrite to natural: bilingual EN+ID rule engine.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/dharmawan-id/anti-ai-slop",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://github.com/dharmawan-id/anti-ai-slop",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "antislop-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

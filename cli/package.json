@@ -1,0 +1,13 @@
+{
+  "name": "antislop",
+  "version": "0.1.0",
+  "description": "Install the anti-AI-slop standard into your project: drop AGENTS.md, the Cursor adapter, or the Claude skill with one command.",
+  "type": "module",
+  "bin": { "antislop": "index.mjs" },
+  "files": ["index.mjs", "templates", "README.md"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://github.com/dharmawan-id/anti-ai-slop/tree/main/cli",
+  "repository": { "type": "git", "url": "git+https://github.com/dharmawan-id/anti-ai-slop.git", "directory": "cli" },
+  "keywords": ["anti-slop", "ai-slop", "writing", "editorial", "humanize", "agents-md", "cli", "indonesian"]
+}

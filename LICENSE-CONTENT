@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The written standard in this repository (the files under protocol/, the AGENTS.md
+spine, the skill and adapter prose, and the README documentation) is licensed under
+the Creative Commons Attribution 4.0 International License.
+
+You are free to share and adapt the material for any purpose, even commercially,
+as long as you give appropriate credit, provide a link to the license, and indicate
+if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+The code in this repository (the .mjs files under mcp/ and cli/, and the build
+scripts) is licensed separately under the MIT License; see the LICENSE file.

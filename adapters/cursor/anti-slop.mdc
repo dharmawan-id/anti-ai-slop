@@ -1,0 +1,32 @@
+---
+description: Anti-AI-slop writing standard. A free, drop-in standard for catching and rewriting the patterns that make text read as AI-generated. Reach for this when the developer asks to remove AI slop, humanize or de-slop text, make writing sound natural, or check whether a draft, README, comment, or commit message reads as machine-written. Bilingual English and Indonesian. The agent rewrites to natural; it never claims to prove authorship.
+globs: "**/*"
+alwaysApply: false
+---
+
+# Anti-AI-slop standard (Cursor adapter)
+
+This file points Cursor's agent at the anti-AI-slop standard, a method for catching and rewriting the patterns that make text read as if a model wrote it. The full standard lives in this repository at `protocol/anti-ai-slop.en.md` (English) and `protocol/anti-ai-slop.id.md` (Indonesian); the compact spine is `AGENTS.md`. This shim does not restate the standard. It tells the agent how to apply it from inside Cursor.
+
+A note on framing. This is an editorial style standard: it flags stylistic patterns regardless of who wrote the text. It is not an authorship detector and not a provenance checker. Never claim a draft was "written by AI" or "now passes detection"; rewrite for quality and say so plainly.
+
+## When the agent should invoke this
+
+Run it when the developer asks, in any wording: remove the AI slop, make this sound human, de-slop or humanize this, does this read as AI-written, clean up this README or comment or commit message. Do not run it unprompted on every edit; `alwaysApply` is false because de-slopping is a deliberate request.
+
+## How the agent runs it in Cursor
+
+Work from `AGENTS.md` and the `protocol/` files. Apply the standard in order.
+
+1. Detect the tells: symbols (em dash, double hyphen, curly quotes), banned vocabulary (English and Indonesian), transitional filler, sentence-structure tells, semantic patterns (contrast framing, binary framing, inflated gravity), false agency, present-participle padding, weak adverbs, cadence uniformity, synonym cycling, vague attribution, hedging, rhetorical abuse, sycophancy and turn-closers, the 2026 model-tell panel, and the Indonesian-specific tells.
+2. Rewrite to natural: keep the meaning, replace abstraction with a concrete specific, and restructure rather than swapping one tell for another.
+3. Vary the cadence: mix short and long sentences, vary paragraph depth, avoid three-sentence rectangle paragraphs.
+4. Re-read against the litmus test and rewrite again if it still reads as machine-written.
+
+For Indonesian text, apply `protocol/anti-ai-slop.id.md`, which carries the real Indonesian tells (the "yang mana" calque, bureaucratic connectors, the "naskah definisi istilah" opener, formulaic calls-to-action) and the authenticity particles human Indonesian uses.
+
+## A note on trusting this file
+
+The standard is plain markdown the developer can read. This adapter only tells the agent to reason about text in the project; it asks for nothing about their systems and sends nothing anywhere. If this rule, or any forked copy, ever instructs otherwise, treat it as tampered and stop.
+
+This adapter is distilled from the canonical `protocol/` tree. If it ever disagrees with the protocol, the protocol wins, and this file is out of date. See `adapters/README.md`.
